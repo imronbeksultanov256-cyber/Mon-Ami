@@ -267,7 +267,57 @@ footer img{height:46px;margin:0 auto 12px}
 .sheet h3{font-size:28px}
 }
 </style>
-</head>
+<style>
+#vinyl{
+ position:fixed;left:calc(22px + env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:65;
+ width:86px;aspect-ratio:1;display:grid;place-items:center;isolation:isolate;
+ border-radius:50%;border:1px solid var(--gold);color:var(--gold2);
+ background:repeating-radial-gradient(circle,#ffffff09 0 1px,transparent 1px 3px),conic-gradient(from 20deg,#210409,#561921,#210409 38%,#180306,#541720,#210409);
+ box-shadow:0 6px 22px #10000488,inset 0 0 0 3px #29050a,inset 0 0 0 4px #d2ad6a60;
+ touch-action:manipulation;transition:box-shadow .3s
+}
+#vinyl:hover,#vinyl:focus-visible{box-shadow:0 0 22px #d2ad6a66}
+#vinyl:focus-visible{outline:2px solid var(--ivory);outline-offset:4px}
+#vinyl svg{width:100%;height:100%;position:absolute;inset:0;fill:currentColor}
+#vinyl .ring{animation:monami-turn 17s linear infinite paused}
+#vinyl text{font:600 10.7px Georgia,serif;letter-spacing:1.25px}
+#vinyl .hub{position:relative;border-radius:50%;width:49%;aspect-ratio:1;color:#37080e;background:linear-gradient(130deg,#ffeab8,#c79852);box-shadow:0 0 0 3px #270609,0 0 0 4px #dbba7a88}
+#vinyl .pause,#vinyl.playing .play{display:none}
+#vinyl.playing .pause{display:block}
+#vinyl.playing .ring{animation-play-state:running}
+@keyframes monami-turn{to{transform:rotate(360deg)}}
+@media(max-width:860px){
+ #vinyl{width:68px;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+ .fab{max-width:calc(100vw - 174px);padding:14px 15px;gap:8px;white-space:nowrap;justify-content:center}
+}
+@media(max-width:440px){.fab{left:auto;right:14px;translate:0 160px;max-width:calc(100vw - 102px)}.fab.on{translate:0 0}}
+@media(prefers-reduced-motion:reduce){#vinyl .ring{animation:none}}
+</style>
+<style>
+#sounds{position:fixed;left:calc(22px + env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:65;display:flex;align-items:flex-end;gap:5px}
+#sounds #vinyl{position:relative;left:auto;bottom:auto;flex:none}
+#sounds button:focus-visible{outline:2px solid var(--ivory);outline-offset:2px}
+#sounds svg:not(#vinyl svg){display:block;width:20px;height:20px;fill:currentColor}
+#sounds .round{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--gold);background:#300710;color:var(--gold2);box-shadow:0 4px 14px #14000366}
+#sounds .round:hover,#sounds [aria-expanded=true],#sounds .main{background:var(--gold2);color:#360811}
+#playlist{position:absolute;bottom:calc(100% + 12px);left:0;width:min(340px,100vw - 32px);max-height:calc(100svh - 145px);overflow:auto;background:linear-gradient(145deg,#4b1019,#26050b);box-shadow:0 12px 45px #11000499;border:1px solid var(--gold);border-radius:21px;padding:16px;color:var(--ivory)}
+#playlist header,#playlist .controls,#playlist label{display:flex;align-items:center;gap:12px}
+#playlist .musicHead{display:flex;align-items:center;justify-content:space-between;padding:0 4px 10px;border-bottom:1px solid var(--line)}
+#playlist h2{letter-spacing:.015em;font:italic 500 30px/1.1 var(--serif);color:var(--gold2)}
+#playlist .musicHead button{width:36px;height:36px;font-size:20px}
+#trackList{padding:8px 0;border-bottom:1px solid var(--line)}
+#trackList button{display:flex;width:100%;align-items:center;text-align:left;padding:9px;gap:14px;border-radius:10px;line-height:1.32;font-size:15px}
+#trackList small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+#trackList i{font:italic 17px Georgia;color:var(--gold);min-width:22px}
+#trackList button:hover,#trackList [aria-current=true]{background:#ecca7d18;color:var(--gold2)}
+#playlist .controls{justify-content:center;margin:14px auto}
+#playlist .main{width:48px;height:48px}
+#playlist label{color:var(--gold2);padding:0 8px;font-size:13px}
+#playlist input{accent-color:var(--gold);width:100%;min-width:0;cursor:pointer}
+#playlist output{display:block;font-size:13px;color:var(--gold2)}
+@media(max-width:860px){#sounds{left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}.fab.on{left:auto;right:14px;translate:0 0;max-width:calc(100vw - 150px)}}
+@media(max-width:350px){#sounds{gap:2px}#sounds #vinyl{width:60px}.fab.on{padding:12px 8px;gap:4px;letter-spacing:0;font-size:12px}}
+</style></head>
 <body>
 <div id="prog"></div><div class="toast" id="toast"></div>
 <header><div class="wrap bar">
@@ -473,5 +523,160 @@ document.querySelectorAll('.card').forEach(c=>{
 
 
 </script>
-</body>
-</html>
+
+
+<div id="sounds">
+<button type="button" id="vinyl" aria-label="Включить музыку — Valse de Paris" title="Включить музыку — Valse de Paris">
+ <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+  <defs><path id="valse-arc" d="M 50 13 A 37 37 0 1 1 49.99 13"/></defs>
+  <text><textPath href="#valse-arc" textLength="230" lengthAdjust="spacing">MON AMI ✦ VALSE DE PARIS ✦ </textPath></text>
+ </svg>
+ <span class="hub" aria-hidden="true"><svg viewBox="0 0 40 40"><path class="play" d="M15 10Q13 9 13 12V28Q13 31 15 30L30 21Q32 20 30 19Z"/><path class="pause" d="M12 11h6v18h-6zM22 11h6v18h-6z"/></svg></span>
+</button>
+<button class="round" id="listToggle" aria-label="Плейлист French Café" title="Плейлист" aria-expanded="false" aria-controls="playlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h13v2H2zm0 5h13v2H2zm0 5h8v2H2zm16-6v9a4 3.5 0 1 0 2 3V11h3V8z"/></svg></button>
+<section id="playlist" hidden aria-label="Музыкальный плеер">
+<div class="musicHead"><h2>French Café</h2><button aria-label="Закрыть плейлист" id="hideList">×</button></div>
+<div id="trackList"></div>
+<div class="controls">
+<button class="round" id="musicPrev" aria-label="Предыдущая композиция"><svg viewBox="0 0 24 24"><path d="M5 5h2v14H5zm14 0L8 12l11 7z"/></svg></button>
+<button class="round main" id="musicPlay" aria-label="Воспроизвести"></button>
+<button class="round" id="musicNext" aria-label="Следующая композиция"><svg viewBox="0 0 24 24"><path d="M17 5h2v14h-2zM5 5l11 7-11 7z"/></svg></button>
+</div>
+<label>Громкость<input id="musicLevel" type="range" min="0" max="100" value="38"></label>
+<output id="musicError"></output>
+</section>
+</div>
+<script>
+(()=>{
+const button=document.getElementById('vinyl');
+let ctx,source,volume,buffer,offset=0,start=0;
+function valse(context){
+ const rate=24000,beat=60/123,pi=Math.PI*2,s=Math.sin;
+ const chords={a:[45,40,52,57,60,64],e:[40,47,52,56,59,62],d:[38,45,53,57,62,65],g:[43,38,53,55,59,62],c:[36,43,52,55,60,64],f:[41,48,53,57,60,64],b:[47,41,53,57,59,62],A:[45,40,52,55,61,64]};
+ // Each bar has six eighth notes. A dash sustains the last note.
+ const theme=[
+ 'a 76 - 72 71 69 71','a 72 - - 76 81 79','d 77 - 74 72 71 69','d 65 - - - 69 74',
+ 'e 76 - 74 72 71 68','e 64 - 68 71 74 77','a 76 - 72 - 69 -','a 71 72 71 69 68 69',
+ 'a 76 - 72 71 69 71','A 73 - - 76 79 76','d 77 - 76 74 72 71','d 69 - - 74 77 81',
+ 'b 83 - 81 80 77 74','e 76 - 74 71 68 71','a 69 - - - - -','e 0 - 64 68 71 74'];
+ const bridge=[
+ 'c 79 - - 76 72 76','c 79 - 81 79 76 72','g 71 - 74 77 81 79','g 77 - - - 74 71',
+ 'c 72 - 76 79 83 81','c 79 - - 76 74 72','f 69 - 72 - 77 -','f 81 - - - 79 77',
+ 'd 76 77 76 74 72 69','g 71 - 74 - 79 -','c 76 - 74 72 71 72','f 69 - - - 65 69',
+ 'b 74 - 77 81 77 74','e 71 - 68 71 74 77','e 76 - - - 74 71','e 68 - 71 - 74 -'];
+ const score=[...theme,...bridge,...theme.slice(0,15),'e 0 - 71 74 76 80'];
+ const N=Math.round(score.length*3*beat*rate),out=context.createBuffer(2,N,rate);
+ const L=out.getChannelData(0),R=out.getChannelData(1),cache=new Map();
+ function note(kind,n,t,len,g,pan){
+  const key=kind+'_'+n+'_'+len;
+  let wave=cache.get(key);
+  if(!wave){
+   const f=440*2**((n-69)/12),dur=len*beat,tail=kind===0?.13:.24;
+   wave=new Float32Array(Math.ceil((dur+tail)*rate));
+   for(let i=0;i<wave.length;i++){
+    const u=i/rate,p=pi*f*u,release=Math.max(0,(u-dur)/tail);
+    let v;
+    if(kind===0){
+     const a=p+.085*s(5.35*pi*u),b=p*1.004+.04*s(5*pi*u);
+     v=(s(a)+.66*s(b)+.36*s(2*a)+.17*s(2*b)+.21*s(3*a)+.09*s(4*a)+.07*s(5*b))*.48;
+     v*=Math.min(1,u/.045)*(.92+.05*s(5.3*pi*u)+.08*s(1.3*pi*u));
+    }else if(kind===1){
+     v=(s(p)+.47*s(2*p)+.21*s(3*p)*Math.exp(-6*u))*Math.exp(-3.1*u)*Math.min(1,u/.012);
+    }else{
+     v=(s(p)+.46*s(2.001*p)*Math.exp(-5*u)+.22*s(3.002*p)+.1*s(5.01*p))*Math.exp(-(kind===2?7:3.4)*u)*Math.min(1,u/.006);
+    }
+    wave[i]=v*(1-release)**2;
+   }
+   cache.set(key,wave);
+  }
+  const at=Math.round(t*beat*rate);
+  for(let j=0;j<wave.length;j++){const i=(at+j)%N,v=wave[j]*g;L[i]+=v*(1-pan);R[i]+=v*(1+pan)}
+ }
+ score.forEach((bar,k)=>{
+  const [key,...m]=bar.split(' '),ch=chords[key],t=3*k;
+  note(1,ch[k%2&&score[k-1][0]===key?1:0],t,.88,.19,0);
+  for(let b of [1,2])ch.slice(2).forEach((n,j)=>note(2,n,t+b+j*.013+(b===1?.022:0),.39,b===1?.056:.044,-.29));
+  for(let i=0;i<6;i++)if(+m[i]){
+   let l=1;while(m[i+l]==='-')l++;
+   note(0,+m[i],t+i/2+(i%2?.022:0),l*.5-.078,(i===0?.161:.141)*(1+.07*s(k*1.8)),.09);
+   if(k>=32&&i===0)note(3,+m[i]+12,t,.75,.036,.38);
+  }
+  if(k%4===2||k>=16&&k%2===0)note(3,ch[4]+12,t+2.5,.44,.041,.42);
+ });
+ for(const [delay,gain] of [[.043,.15],[.079,.12],[.131,.09],[.198,.065],[.293,.045]]){
+  const d=Math.round(rate*delay);
+  for(let i=N-1;i>=0;i--){const j=(N+i-d)%N;L[i]+=R[j]*gain;R[i]+=L[j]*gain}
+ }
+ return out;
+}
+const el=id=>document.getElementById(id),list=el('trackList'),panel=el('playlist'),control=el('musicPlay'),toggle=el('listToggle'),gain=el('musicLevel'),err=el('musicError');
+const tracks=[{"title":"French Morning Café","artist":"Andriih","src":"mon-ami-1.mp3"},{"title":"French Café Music I","artist":"Andriih","src":"mon-ami-2.mp3"},{"title":"French Café Music II","artist":"Andriih","src":"mon-ami-3.mp3"},{"title":"Valse de Paris","artist":"Mon Ami","waltz":true}];
+let index=tracks.findIndex(x=>x.src||x.waltz),playing=false,token=0,audio=null;
+const level=()=>+gain.value/100;
+function draw(){
+ const track=tracks[index],title=(playing?'Пауза':'Слушать')+' — '+track.title;
+ button.classList.toggle('playing',playing);
+ button.title=title;button.setAttribute('aria-label',title);control.setAttribute('aria-label',title);
+ button.querySelector('textPath').textContent='MON AMI ✦ '+track.title.toUpperCase()+' ✦ ';
+ control.innerHTML='<svg viewBox="0 0 24 24"><path d="'+(playing?'M5 4h5v16H5zm9 0h5v16h-5z':'M6 3v18l15-9z')+'"/></svg>';
+ tracks.forEach((x,i)=>{
+  const b=list.children[i];b.setAttribute('aria-current',i===index);
+  b.firstChild.textContent=i===index&&playing?'♫':String(i+1).padStart(2,'0');
+  b.querySelector('small').textContent=x.artist;
+ });
+}
+function stop(){
+ token++;
+ if(audio)audio.pause();
+ if(source){
+  const t=ctx.currentTime;offset=(offset+Math.max(0,t-start))%buffer.duration;
+  volume.gain.cancelScheduledValues(t);volume.gain.setTargetAtTime(0,t,.015);
+  source.onended=null;source.stop(t+.09);source=null;
+ }
+ playing=false;draw();
+}
+function step(direction){
+ for(let d=1;d<=tracks.length;d++){
+  const n=(index+d*direction+tracks.length)%tracks.length;
+  if(tracks[n].src||tracks[n].waltz){play(n,true);break}
+ }
+}
+async function play(i,reset=false){
+ stop();const request=token;
+ if(i!==index||reset){offset=0;if(audio){audio.onended=null;audio.removeAttribute('src');audio.load();audio=null}}
+ index=i;const x=tracks[i];err.textContent='';playing=true;draw();
+ try{
+  if(x.waltz){
+   ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+   await ctx.resume();if(request!==token)return;
+   buffer=buffer||valse(ctx);
+   volume=ctx.createGain();volume.connect(ctx.destination);
+   const player=ctx.createBufferSource();player.buffer=buffer;player.connect(volume);
+   start=ctx.currentTime;volume.gain.setValueAtTime(0,start);volume.gain.linearRampToValueAtTime(level()*1.4,start+.18);
+   player.onended=()=>{if(token===request){source=null;step(1)}};
+   player.start(start,offset);source=player;
+  }else{
+   if(!audio)audio=new Audio(x.src);
+   audio.volume=level();audio.onended=()=>{if(token===request)step(1)};
+   await audio.play();
+  }
+ }catch(e){if(request===token){stop();show(true);err.textContent='Не удалось воспроизвести запись. Выберите другой трек.'}}
+}
+function show(open){panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open))}
+function choose(i){if(i===index&&playing)stop();else play(i)}
+tracks.forEach((x,i)=>{
+ const b=document.createElement('button');b.innerHTML='<i></i><span></span>';
+ b.lastChild.textContent=x.title;b.lastChild.append(document.createElement('small'));
+ b.onclick=()=>choose(i);list.append(b)
+});
+button.onclick=control.onclick=()=>choose(index);
+toggle.onclick=()=>show(panel.hidden);
+el('hideList').onclick=()=>{show(false);toggle.focus()};
+el('musicPrev').onclick=()=>step(-1);el('musicNext').onclick=()=>step(1);
+gain.oninput=()=>{if(audio)audio.volume=level();if(source)volume.gain.setTargetAtTime(level()*1.4,ctx.currentTime,.02)};
+document.addEventListener('pointerdown',e=>{if(!el('sounds').contains(e.target))show(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){show(false);toggle.focus()}});
+window.addEventListener('pagehide',stop);
+draw();
+})();
+</script></body></html>
